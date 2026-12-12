@@ -1,0 +1,594 @@
+% 12 December 2026.
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{tikz-cd}
+\usepackage{microtype}
+\usepackage{enumitem,etoolbox}
+\usepackage{booktabs,tabularx,placeins,needspace}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=green!35!black,urlcolor=blue!55!black,pagebackref=true]{hyperref}
+% Bibliography back-references: ↑ 3, 7, 12
+\renewcommand*{\backref}[1]{}
+
+\renewcommand*{\backrefalt}[4]{%
+  \ifnum#1>0\relax
+    \ensuremath{\uparrow}\,#2%
+  \fi
+}
+
+\renewcommand*{\backrefsep}{, }
+\renewcommand*{\backreftwosep}{, }
+\renewcommand*{\backreflastsep}{, }
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\ddc}{dd^c}
+\newcommand{\psh}{\mathrm{psh}}
+\newcommand{\Levi}{\mathcal L}
+\newcommand{\barp}{\bar\partial}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\base}{\operatorname{pr}}
+\newcommand{\Uone}{\mathrm U(1)}
+
+\title[Sup norm estimates for $\barp$ in varying dimension]{Logarithmic lower bounds for sup norm estimates\\ for $\barp$ on finite-dimensional balls}
+\author[Zhijian Chen]{Zhijian Chen\textsuperscript{1}}
+\address{\textsuperscript{1}Institute of Mathematics, Academy of Mathematics and Systems Science, Chinese Academy of Sciences, Beijing 100190, China}
+\email{chenzhijian@amss.ac.cn}
+\date{\today}
+\subjclass[2020]{Primary 32W05, Secondary 46B07, 32A38}
+\keywords{$\barp$-equation, sup norm estimates, dimension dependence, Euclidean sections, $B_k$-sets}
+
+\setcounter{tocdepth}{1}
+% Retain normal section spacing after the contents, without amsart's extra skip.
+\makeatletter
+\patchcmd{\@starttoc}{\addvspace{32\p@\@plus14\p@}}{}{}%
+  {\PackageError{dbar-dimension}{Cannot adjust contents spacing}{}}
+\makeatother
+\begin{document}
+
+\begin{abstract}
+For positive integers $p$, the best constant in the sup norm estimate
+for $\barp u=f$ on the unit ball of $\ell^p_N$ is at least
+$(\log N)/p$ when forms are measured in the dual norm. The lower
+bound becomes $(r^p/p)\log N$ if the solution is required only on
+the concentric ball of radius $r\le1$. We compute the optimal constant for a class of
+separated data. For every real $1<p<\infty$ we also obtain a
+logarithmic lower bound with a uniform bound on the first derivatives
+of the data. The proofs combine Lempert's averaging argument with
+restriction to Euclidean sections.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+
+For $1\le p<\infty$ let $B_{p,N}$ denote the open unit ball of
+$\ell^p_N=(\C^N,\|\cdot\|_p)$, and let $p'$ be the conjugate exponent,
+with $1'=\infty$. We regard a $(0,1)$-form as a conjugate-linear
+functional on the tangent space. Thus for $f=\sum_j f_j\,d\bar z_j$,
+\[
+ |f(z)|_{p'}=\sup_{\|v\|_p\le1}\left|\sum_j f_j(z)\bar v_j\right|
+ =\|(f_1(z),\ldots,f_N(z))\|_{p'}.
+\]
+For $p=1$ this is the maximum of the absolute values of the coefficients.
+The choice of norm matters when $N$ varies.
+
+In each fixed dimension the estimates of Grauert and Lieb
+\cite{GL1970} and Henkin \cite{Henkin1970} give bounded solutions of
+$\barp u=f$ on smoothly bounded strictly pseudoconvex domains for
+bounded closed $(0,1)$-forms. Berndtsson asked which geometric
+properties of a domain govern its sup norm estimate
+\cite[Problem~6.4.2]{BFGK1995}. A related question of Lempert and
+Henkin, recorded by Forn\ae ss and Sibony \cite[Question~3.3]{FS2001},
+asks for dimension-free sup norm estimates for continuous closed forms
+on $B_{1,N}$ and $B_{2,N}$. The coefficient norm is unspecified.
+We use the dual norm as in \cite[\S2]{Lempert1999} and allow
+distributional solutions.
+
+For an open set $G$ put
+\[
+ m_G(f)=\inf\{\|u\|_{L^\infty(G)}:u\in L^\infty(G),\
+                    \barp u=f\text{ in }\mathcal D'(G)\},
+\]
+with the value $+\infty$ for the empty infimum. For $0<r\le1$ define
+\[
+ C_{p,N}(r)=\sup_f m_{rB_{p,N}}(f),
+\]
+where $f$ is smooth on a neighborhood of $\overline{B_{p,N}}$,
+$\barp f=0$ in $B_{p,N}$, and
+$\sup_{B_{p,N}} |f|_{p'}\le1$. The size of $f$ is always measured on
+the unit ball. All logarithms are natural.
+
+\begin{theorem}\label{thm:main}
+For every positive integer $p$ we have
+\begin{equation}\label{eq:integer}
+ C_{p,N}(r)\ \ge\ \frac{r^p}{p}\log N .
+\end{equation}
+For every real $1<p<\infty$, choose any integer $k\ge2$ such that
+$2k\ge\max(p,p')$. Then
+\begin{equation}\label{eq:real}
+ C_{p,N}(r)\ \ge\
+ \frac{r^2}{2(k!)^{1/k}}
+ \left(\frac{\log(N+1)}{k}-\log 2\right).
+\end{equation}
+In \eqref{eq:integer} all real derivatives of $f$ through order $p-1$
+may be bounded in operator norm by constants depending only on $p$.
+In \eqref{eq:real} one may require $\sup\|Df\|\le5$.
+All the lower bounds already hold for forms with global real analytic
+potentials on $\C^N$.
+\end{theorem}
+
+Thus dimension-independent estimates fail even if solutions are required
+only on a fixed smaller ball. In particular, for $p=1,2$ the answers to
+the two questions above are negative with the indicated norms. Every
+test form used below has a smooth solution up to the boundary. The
+lower bound concerns the least possible norm among \emph{all}
+solutions, with no prescribed choice of solution operator.
+
+\subsection*{Earlier counterexamples and the present estimates}
+The relation with local solvability on infinite-dimensional spaces
+is important here. In the Hilbert case, see Mazet
+\cite[Appendix~3]{Mazet1984} for the passage between local solvability
+and estimates on finite-dimensional sections. Lempert
+\cite[Theorems~1.1 and 9.1]{Lempert1999} proved solvability on balls in
+$\ell^1$ for data Lipschitz on smaller concentric balls, and for each
+positive integer $p$ exhibited a closed $C^{p-1}$ form on $\ell^p$
+having no local primitive on any nonempty open set. He credits the
+Hilbert space construction to C{\oe}ur\'e. Patyi
+\cite[Proposition~1.2]{Patyi2000} gave the corresponding failure of
+dimension-independent estimates on smaller balls for smooth data
+with the $C^{p-1}$ norm, for integer $p\ge2$. For further work on the
+dependence on dimension and on finite-dimensional restrictions see
+Lempert \cite{Lempert2004} and Defant and Zerhusen \cite{DZ2008}.
+
+In fact the argument in \cite[\S9]{Lempert1999} already gives
+qualitative failure for the norms considered here, including $p=1$.
+It uses the one-variable potential $\zeta^p\log\log|\zeta|^{-2}$
+near zero and averages the holomorphic ambiguity over rotations, roots
+of unity, and permutations. On a sufficiently small ball the difference
+between testing one coordinate and testing $N$ equal coordinates gives
+growth of order $\log\log N$ in that argument. To use smooth data one
+can convolve the one-variable potential on a slightly larger disc,
+taking the approximation error as small as needed for each fixed $N$.
+The $\barp$-derivative converges uniformly there, so the dual norm of
+the resulting form changes by an arbitrarily small amount for fixed $N$.
+
+We retain this averaging argument. Replacing the double logarithm
+by a regularized single logarithm gives \eqref{eq:integer} and allows
+the exact solution norm to be calculated for a class of separated
+data. This is done in Sections~\ref{sec:integer} and \ref{sec:exact}.
+The method uses an integral exponent in an essential way. To obtain
+\eqref{eq:real} we first give a geometric restriction estimate in
+Section~\ref{sec:geometry} and then apply the Bose--Chowla construction
+in Section~\ref{sec:sections}. The exact constant in
+Section~\ref{sec:exact} is for the specified class of forms. The
+optimal order of $C_{p,N}(1)$ for unrestricted forms is not determined
+by this calculation.
+
+\section{Logarithmic potentials and symmetry}\label{sec:integer}
+
+In this and the next section $p$ is a positive integer. Write
+$P(z)=\sum_{j=1}^N z_j^p$ and, for a bounded function $U$ on a domain
+$G$, set
+\[
+ d_G(U)=\inf_{h\in\OO(G)}\|U-h\|_{L^\infty(G)} .
+\]
+If $\barp U=f$ in distributions, then $m_G(f)=d_G(U)$. Indeed the
+difference between two such solutions is holomorphic. To see this
+directly, convolve the difference with smooth approximate identities
+on interior balls. The convolutions are holomorphic and converge in
+$L^1_{\rm loc}$, hence locally uniformly by the mean value inequality.
+In particular, when $U$ is continuous every bounded solution has a
+continuous representative, and its supremum equals its essential
+supremum.
+
+\begin{lemma}\label{lem:average}
+Let $G=rB_{p,N}$ and let
+\[
+ U(z)=\sum_{j=1}^N z_j^p\phi(|z_j|^2)
+\]
+be continuous on $\overline G$, where each summand is defined to be
+zero at $z_j=0$ by continuity. Then
+\[
+ d_G(U)=\min_{c\in\C}\|U-cP\|_{L^\infty(G)}.
+\]
+\end{lemma}
+\begin{proof}
+Apply the contraction
+\[
+ v\longmapsto \frac1{2\pi}\int_0^{2\pi}
+                 e^{-ip\theta}v(e^{i\theta}z)\,d\theta
+\]
+to $U-h$ for any holomorphic $h$ with $U-h$ bounded. It fixes $U$
+and replaces $h$ by the homogeneous term of degree $p$ in its Taylor
+expansion at zero. Indeed the integral extracts the coefficient of
+$\lambda^p$ in $h(\lambda z)$, holomorphic on a disc of radius greater
+than one for each $z\in G$. Next average over independent multiplications
+of the coordinates by $p$-th roots of unity. Every surviving monomial
+has all exponents divisible by $p$ and total degree $p$, so it is one
+of the $z_j^p$. This also holds for $p=1$. Finally average over the
+permutations of the coordinates. Both averages fix $U$ and the resulting
+polynomial is $cP$. The opposite inequality follows by taking $h=cP$.
+The minimum exists since $\|P\|_\infty=r^p>0$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:integer}]
+For $\epsilon>0$ take
+\begin{equation}\label{eq:data}
+ U_\epsilon(z)=\sum_{j=1}^N z_j^p\log(|z_j|^2+\epsilon),\qquad
+ f_\epsilon=\barp U_\epsilon
+ =\sum_{j=1}^N\frac{z_j^{p+1}}{|z_j|^2+\epsilon}\,d\bar z_j .
+\end{equation}
+Each coefficient has modulus at most $|z_j|^{p-1}$, with upper
+bound one for $p=1$. For $p>1$, $(p-1)p'=p$, so $|f_\epsilon|_{p'}\le1$
+on the unit ball. Given $0<t<r$, the points $te_1$ and
+$tN^{-1/p}(1,\ldots,1)$ have the same value of $P$. Subtract the
+values of $U_\epsilon-cP$ at these points and use Lemma~\ref{lem:average}.
+This gives
+\begin{equation}\label{eq:two}
+ 2m_G(f_\epsilon)\ \ge\
+ t^p\log\frac{t^2+\epsilon}{t^2N^{-2/p}+\epsilon},
+ \qquad G=rB_{p,N}.
+\end{equation}
+Letting $\epsilon\downarrow0$ and then $t\uparrow r$ proves the estimate.
+
+For completeness put $g_\epsilon(\zeta)=\zeta^{p+1}/(|\zeta|^2+\epsilon)$.
+If $0\le j\le p-1$, then
+\[
+ \|D^j g_\epsilon(\zeta)\|\le A_{p,j}|\zeta|^{p-1-j}
+\]
+uniformly in $\epsilon$. At zero all these derivatives vanish.
+At $\zeta\ne0$ put $\rho=|\zeta|$ and use
+$g_\epsilon(\rho w)=\rho^{p-1}g_{\epsilon/\rho^2}(w)$.
+The derivatives of $g_\delta$ on $|w|=1$ are bounded uniformly for
+$\delta>0$ by differentiation of the quotient. Applying H\"older's
+inequality to the $p-1$ factors consisting of $p-1-j$ copies of $|z_i|$
+and the $j$ numbers $|v_i^1|,\ldots,|v_i^j|$ gives
+\[
+ \big|D^j f_\epsilon(z)[v^1,\ldots,v^j]\big|_{p'}
+ \le A_{p,j}\|z\|_p^{p-1-j}\prod_{\ell=1}^j\|v^\ell\|_p
+ \qquad (p\ge2).
+\]
+Here all derivatives are real and the form is identified with its
+coefficient vector. For $p=2$ direct differentiation gives
+$\|Dg_\epsilon(\zeta)\|\le 3+2=5$. In contrast, when $p=1$ the
+difference quotient between $0$ and $\sqrt\epsilon$ has size
+$1/(2\sqrt\epsilon)$. Thus these last data have no common Lipschitz
+bound as $\epsilon$ tends to zero.
+\end{proof}
+
+\section{The optimal constant for separated data}\label{sec:exact}
+
+Consider the set $\mathcal F_{p,N}$ of forms $\barp U$ with
+\begin{equation}\label{eq:sep}
+ U(z)=\sum_{j=1}^N z_j^p\phi_j(|z_j|^2),\qquad
+ |s\phi_j'(s)|\le1\quad(0<s\le1),
+\end{equation}
+where each $\phi_j$ is a smooth complex-valued function on a
+neighborhood of $[0,1]$. Every such form satisfies the norm bound
+in Theorem~\ref{thm:main}, since its $j$th coefficient is
+$z_j^{p+1}\phi_j'(|z_j|^2)$. The pointwise derivative constraint in
+\eqref{eq:sep} is part of the definition.
+
+\begin{theorem}\label{thm:exact}
+Put
+\[
+ M_N=\min_{a\ge0}\ \max_{\substack{x_j\ge0\\\sum x_j\le1}}
+         \sum_{j=1}^N x_j|\log x_j+a|,
+\]
+where a zero coordinate contributes zero. Then
+\begin{equation}\label{eq:cost}
+ \sup_{f\in\mathcal F_{p,N}} m_{rB_{p,N}}(f)
+   =\lim_{\epsilon\downarrow0}m_{rB_{p,N}}(f_\epsilon)
+   =\frac{2r^p}{p}M_N .
+\end{equation}
+For $N\ge8$, let $s_N$ be the unique root in $(0,1/2)$ of
+\[
+ s_N e^{-2s_N}=(1-N^{-1})e^{-2}.
+\]
+Then
+\begin{equation}\label{eq:sharp}
+ 2M_N=\log N+\log(1-s_N)+2s_N .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $G=rB_{p,N}$. For $a\ge0$ put $b=r^2e^{-2a/p}$. Subtract
+the holomorphic polynomial $\sum_j\phi_j(b)z_j^p$ from $U$. By
+\eqref{eq:sep}, $|\phi_j(s)-\phi_j(b)|\le|\log(s/b)|$. For
+$x_j=|z_j|^p/r^p$ this gives
+\[
+ \left|U(z)-\sum_j\phi_j(b)z_j^p\right|
+ \le\frac{2r^p}{p}\sum_j x_j|\log x_j+a|.
+\]
+The maximum over the simplex is continuous in $a$ and at least $a$
+by testing $x_1=1$, so the minimum exists. This proves the upper bound.
+
+For fixed $N$, $U_\epsilon$ tends uniformly on $\overline G$ to
+$U_0=\sum_j z_j^p\log |z_j|^2$, with zero terms interpreted by continuity.
+Indeed $\rho^p\log(1+\epsilon/\rho^2)$ tends uniformly to zero for
+$0<\rho\le1$, as seen by first taking $\rho$ small with $\epsilon\le1$
+and then fixing a lower bound for $\rho$. The map $U\mapsto d_G(U)$
+is $1$-Lipschitz in the sup norm. By Lemma~\ref{lem:average},
+\[
+ d_G(U_0)=\min_{c\in\C}
+ \max_{\substack{\rho_j\ge0\\\sum\rho_j^p\le r^p}}
+ \sum_j \rho_j^p|\log\rho_j^2-c|.
+\]
+Here the phases of the $z_j^p$ can be chosen independently so that all
+terms in $U_0-cP$ have the same argument. Projection of $c$ onto the
+real half-line $(-\infty,\log r^2]$ can only decrease each summand.
+Writing $c=\log r^2-2a/p$ and $x_j=\rho_j^p/r^p$ gives
+\eqref{eq:cost}.
+
+It remains to evaluate $M_N$. Let $s=s_N$ and
+\[
+ b_s=\log(1-s)+2s,\qquad a_*=\tfrac12(\log N-b_s).
+\]
+Existence and uniqueness of $s$ follow by strict increase of
+$t e^{-2t}$ on $(0,1/2)$. Since $0<b_s<1$ and $\log N>2$,
+$0<a_*<\log N-1$. For any $a\ge0$ the maximum in $M_N$ is at least
+$\log N-a$ by taking $N$ equal coordinates of sum one. Taking one
+coordinate $1-t$ and $N-1$ equal coordinates of sum $t$, and giving
+the large term a plus sign and the others a minus sign, also bounds
+the maximum below by
+\[
+ H_a(t)=(1-2t)a+(1-t)\log(1-t)+t\log\frac{N-1}{t},
+ \qquad 0\le t\le1.
+\]
+The formula extends continuously to the endpoints. We have
+\[
+ H_{a_*}'(t)=\log\frac{N-1}{t(1-t)}-2-2a_*,
+ \qquad
+ H_{a_*}'(s)=0,\qquad
+ H_{a_*}(s)=a_*+b_s=\log N-a_* .
+\]
+In the second identity use $s e^{-2s}=(1-1/N)e^{-2}$.
+Since $H_a(s)$ increases with $a$ and $\log N-a$ decreases,
+$M_N\ge\log N-a_*$.
+
+For the reverse inequality take $a=a_*$. Group the positive coordinates
+according to the sign of $\log x_j+a$. If none has positive sign,
+concavity of $-x\log x$ gives the upper bound
+$u(\log(N/u)-a)$, where $u=\sum_j x_j$. This is increasing for
+$0<u\le1$ because $a<\log N-1$. Otherwise combine the coordinates
+of positive sign into one. Indeed $\sum x_j\log x_j\le v\log v$
+on this group of total mass $v$. The resulting positive contribution
+$v(\log v+a)$ increases with $v$, so we may add any unused mass to it.
+If the other coordinates have total mass $t$, their number is at most
+$N-1$, and concavity bounds the entire sum by $H_a(t)$. Its derivative
+vanishes only at $s$ and $1-s$, the latter being a local minimum.
+The endpoint values $a$ and $\log(N-1)-a$ are at most
+$H_a(s)=\log N-a$. This proves \eqref{eq:sharp}.
+\end{proof}
+
+In particular the two test points in \eqref{eq:two} give the exact
+leading coefficient of $\log N$ in the separated class. The correction
+term $\log(1-s_N)+2s_N$ tends to a strictly positive constant, since
+$s_N$ increases to the root of $s e^{-2s}=e^{-2}$ in $(0,1/2)$.
+
+\section{A geometric lower bound by restriction}\label{sec:geometry}
+
+For a bounded domain $D$ in a finite-dimensional complex normed space
+$X$ let $C_D$ denote the supremum of $m_D(f)$ over distributionally
+closed forms of essentially bounded dual norm at most one. We allow
+$C_D=+\infty$. The estimates below use smooth forms alone.
+
+\begin{proposition}\label{prop:restriction}
+Suppose $a\in D$ and $T:\ell^2_m\to X$, $S:X\to\ell^2_m$ are complex
+linear with $ST=I$. Assume
+\[
+ a+T(\rho B_{2,m})\subset D,\qquad S(D-a)\subset R B_{2,m},
+ \qquad 0<\rho\le R.
+\]
+Then
+\[
+ C_D\ \ge\ \frac{\rho^2}{2R\|S\|}\log m .
+\]
+\end{proposition}
+\begin{proof}
+Use $p=2$ and $N=m$ in \eqref{eq:data}. Put $L(z)=S(z-a)/R$ and
+$V_\epsilon=(R/\|S\|)U_\epsilon\circ L$. The chain rule gives
+$|\barp V_\epsilon|_{X^*}\le1$ on $D$, where the norm refers to
+conjugate-linear functionals. Any bounded solution differs from
+$V_\epsilon$ by a holomorphic function. It therefore has a smooth
+representative and can be restricted to the section
+$z=a+T(Rw)$, $w\in(\rho/R)B_{2,m}$. On that section the potential is
+$(R/\|S\|)U_\epsilon(w)$. Thus
+\[
+ m_D(\barp V_\epsilon)
+ \ge \frac R{\|S\|}\,
+       m_{(\rho/R)B_{2,m}}(f_\epsilon).
+\]
+Now apply \eqref{eq:two} and take the limits.
+\end{proof}
+
+For a Euclidean domain take $T$ to be the inclusion of a complex
+$m$-plane and $S$ the orthogonal projection, in orthonormal coordinates.
+Here $\rho$ measures the radius of an inscribed ball in the section
+and $R$ bounds the radius of the projection about its center. In
+particular, for a Euclidean ball $D$ of diameter $d$,
+\[
+ C_D\ge \frac d4\log N,\qquad N=\dim_{\C}D.
+\]
+Thus diameter alone cannot control the estimates as the dimension
+varies. For an ellipsoid $\sum_{j=1}^N |z_j|^2/a_j^2<1$ with
+$a_1\ge\cdots\ge a_N>0$ the same argument applied to consecutive
+coordinate blocks gives
+\[
+ C_D\ \ge\ \frac12\max_{1\le i<j\le N}
+         \frac{a_j^2}{a_i}\log(j-i+1)\qquad(N\ge2).
+\]
+These are necessary geometric bounds in the direction of
+\cite[Problem~6.4.2]{BFGK1995}.
+
+\section{Real exponents and Euclidean sections}\label{sec:sections}
+
+For $1<p<\infty$, we seek linear maps $S$ and $T$ as in the preceding
+section with $\|S\|\,\|T\|$ bounded in terms of $p$ and $m$ growing as
+a power of the ambient dimension. We include the details of an explicit
+construction.
+
+\begin{lemma}\label{lem:section}
+Let $k\ge2$ be an integer with $2k\ge\max(p,p')$, and let $q$ be a
+power of two, $q\ge2$. If $N\ge q^k-1$, there are complex linear maps
+\[
+ T:\ell^2_q\longrightarrow\ell^p_N,\qquad
+ S:\ell^p_N\longrightarrow\ell^2_q,\qquad
+ ST=I,\quad\|S\|\,\|T\|\le (k!)^{1/(2k)} .
+\]
+\end{lemma}
+\begin{proof}
+Set $M=q^k-1$. We first construct $q$ residues $n_b$ modulo $M$
+whose sums of $k$ terms determine the summands up to permutation,
+including repetitions. This is the Bose--Chowla construction
+\cite{BC1962,Nathanson2022}. Let $\theta$ generate the multiplicative
+group of $\mathbb F_{q^k}$ and define $\theta^{n_b}=\theta+b$ for
+$b\in\mathbb F_q$. Indeed the field can be realized as the roots
+of $X^{q^k}-X$ in an algebraic closure of $\mathbb F_2$, containing
+the roots of $X^q-X$. The polynomials have simple roots and the
+root sets are fields by the Frobenius identity. The multiplicative
+group is cyclic since in a finite abelian group its exponent is attained
+by an element, and the polynomial $X^e-1$ has at most $e$ roots for
+every exponent $e$. The degree of $\theta$ over $\mathbb F_q$ is
+$k$ since its powers contain every nonzero element. In particular
+$\theta+b\ne0$. An equality of two sums of $k$ residues gives equality
+at $\theta$ of two monic polynomials $\prod_{\ell=1}^k(X+b_\ell)$.
+Their difference has degree less than $k$ and is therefore zero.
+Unique factorization proves the assertion.
+
+Equip $\mathbb Z/M\mathbb Z$ with uniform probability measure. For
+$x=(x_b)_{b\in\mathbb F_q}$ define
+\[
+ (Ax)(j)=\sum_b x_b e^{2\pi i jn_b/M}.
+\]
+The characters are orthonormal, so $\|Ax\|_2=\|x\|_2$. Expanding
+the $2k$-th moment and using the property just proved gives
+\[
+ \|Ax\|_{2k}^{2k}
+ =\sum_{\substack{\alpha_b\ge0\\\sum_b\alpha_b=k}}
+ \binom{k}{\alpha}^{\!2}\prod_b |x_b|^{2\alpha_b}
+ \le k!\Big(\sum_b |x_b|^2\Big)^k,
+\]
+where the indices are integers and $\binom{k}{\alpha}=k!/\prod_b\alpha_b!$.
+Thus $\|A:\ell^2_q\to L^s\|$ is at most one for $1\le s\le2$
+and at most $(k!)^{1/(2k)}$ for $2\le s\le2k$. Its Hilbert space
+adjoint satisfies $A^*A=I$ and
+$\|A^*:L^p\to\ell^2_q\|=\|A:\ell^2_q\to L^{p'}\|$ by duality.
+One of $p,p'$ is at most two, so the product of the two needed norms
+is at most $(k!)^{1/(2k)}$. Finally $L^p$ here is isometric to
+$\ell^p_M$ by multiplication by $M^{-1/p}$. Use this isometry after
+$A$ and its inverse before $A^*$, and extend by zero coordinates and
+coordinate restriction when $N>M$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:real}]
+If $N+1<2^k$ the right side is negative. Otherwise let $q$ be the
+largest power of two with $q^k\le N+1$. Choose the maps of
+Lemma~\ref{lem:section}, and rescale them by reciprocal constants to
+arrange $\|S\|=1$ and $\|T\|\le(k!)^{1/(2k)}$.
+Pull back the Euclidean forms $f_\epsilon$ of \eqref{eq:data} in
+dimension $q$ by $S$. Their dual norms on $B_{p,N}$ are at most one,
+and their real differentials have norm at most $5\|S\|^2=5$.
+Restricting solutions on $rB_{p,N}$ to $T((r/\|T\|)B_{2,q})$ as in
+Proposition~\ref{prop:restriction}, we obtain
+\[
+ C_{p,N}(r)\ge \frac{r^2}{2\|T\|^2}\log q
+ \ge\frac{r^2}{2(k!)^{1/k}}
+       \left(\frac{\log(N+1)}{k}-\log2\right).
+\]
+This proves the remaining assertions of Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{BC1962}
+R.~C.~Bose and S.~Chowla.
+\newblock Theorems in the additive theory of numbers.
+\newblock {\em Comment. Math. Helv.}, 37:141--147, 1962/63.
+\newblock \href{https://doi.org/10.1007/BF02566968}{doi:\nolinkurl{10.1007/BF02566968}}.
+
+\bibitem{BFGK1995}
+G.~Buzzard, J.~E.~Forn\ae ss, E.~A.~Gavosto and S.~G.~Krantz.
+\newblock The several complex variables problem list.
+\newblock September 1995 edition, arXiv:math/9509202, 1995.
+\newblock \href{https://doi.org/10.48550/arXiv.math/9509202}{doi:\nolinkurl{10.48550/arXiv.math/9509202}}.
+
+\bibitem{DZ2008}
+A.~Defant and A.~Zerhusen.
+\newblock Local solvability of the $\barp$-equation on $\mathcal L_1$-spaces.
+\newblock {\em Arch. Math. (Basel)}, 90(6):545--553, 2008.
+\newblock \href{https://doi.org/10.1007/s00013-008-2403-8}{doi:\nolinkurl{10.1007/s00013-008-2403-8}}.
+
+\bibitem{FS2001}
+J.~E.~Forn\ae ss and N.~Sibony.
+\newblock Some open problems in higher dimensional complex analysis and complex dynamics.
+\newblock {\em Publ. Mat.}, 45(2):529--547, 2001.
+\newblock \href{https://doi.org/10.5565/PUBLMAT_45201_11}{doi:\nolinkurl{10.5565/PUBLMAT_45201_11}}.
+
+\bibitem{GL1970}
+H.~Grauert and I.~Lieb.
+\newblock Das Ramirezsche Integral und die L\"osung der Gleichung
+$\barp f=\alpha$ im Bereich der beschr\"ankten Formen.
+\newblock {\em Rice Univ. Stud.}, 56(2):29--50, 1970.
+
+\bibitem{Henkin1970}
+G.~M.~Henkin.
+\newblock Integral representation of functions in strictly pseudoconvex
+domains and applications to the $\barp$-problem.
+\newblock {\em Math. USSR-Sb.}, 11(2):273--281, 1970.
+\newblock \href{https://doi.org/10.1070/SM1970v011n02ABEH002069}{doi:\nolinkurl{10.1070/SM1970v011n02ABEH002069}}.
+
+\bibitem{Lempert1999}
+L.~Lempert.
+\newblock The Dolbeault complex in infinite dimensions II.
+\newblock {\em J. Amer. Math. Soc.}, 12(3):775--793, 1999.
+\newblock \href{https://doi.org/10.1090/S0894-0347-99-00296-9}{doi:\nolinkurl{10.1090/S0894-0347-99-00296-9}}.
+
+\bibitem{Lempert2004}
+L.~Lempert.
+\newblock The $\barp$ equation in $N$ variables, as $N$ varies.
+\newblock In {\em Complex Analysis in Several Variables}, Adv. Stud.
+Pure Math., vol.~42, pages 189--202. Mathematical Society of Japan,
+Tokyo, 2004.
+\newblock \href{https://www.mathsoc.jp/publication/ASPM/contents/CFM42.pdf}{Volume contents}.
+
+\bibitem{Mazet1984}
+P.~Mazet.
+\newblock {\em Analytic Sets in Locally Convex Spaces}.
+\newblock North-Holland Mathematics Studies, vol.~89. North-Holland,
+Amsterdam, 1984. Translated by P.~Barry.
+
+\bibitem{Nathanson2022}
+M.~B.~Nathanson.
+\newblock The Bose--Chowla argument for Sidon sets.
+\newblock {\em J. Number Theory}, 238:133--146, 2022.
+\newblock \href{https://doi.org/10.1016/j.jnt.2021.08.005}{doi:\nolinkurl{10.1016/j.jnt.2021.08.005}}.
+
+\bibitem{Patyi2000}
+I.~Patyi.
+\newblock On the $\barp$-equation in a Banach space.
+\newblock {\em Bull. Soc. Math. France}, 128(3):391--406, 2000.
+\newblock \href{https://doi.org/10.24033/bsmf.2374}{doi:\nolinkurl{10.24033/bsmf.2374}}.
+
+\enlargethispage{\baselineskip}
+\end{thebibliography}
+\end{document}
